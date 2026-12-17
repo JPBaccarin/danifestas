@@ -1,13 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const router = useRouter();
+  const [token, setToken] = useState<string | null>(null);
+  const [checked, setChecked] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
+    setToken(token);
+    setChecked(true);
 
     if (!token) {
       // Se não houver token, redirecione para a página de login
@@ -22,7 +26,7 @@ export const PrivateRoute: React.FC<{ children: React.ReactNode }> = ({
 
   return (
     <>
-      {localStorage.getItem("token") ? (
+      {!checked ? null : token ? (
         children
       ) : (
         <div className="flex h-screen w-full items-center justify-center bg-background text-foreground">

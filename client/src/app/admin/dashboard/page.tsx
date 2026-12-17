@@ -4,7 +4,7 @@ import DecorationForm from "@/components/admin/dashboard/formdeco";
 import React from "react";
 import { PrivateRoute } from "@/components/utils/authMiddleware";
 import { useEffect } from "react";
-function page() {
+function Page() {
   useEffect(() => {
     // Lógica específica da página do dashboard
     console.log("Página do Dashboard carregada");
@@ -24,4 +24,4 @@ function page() {
   );
 }
 
-export default page;
+export default Page;

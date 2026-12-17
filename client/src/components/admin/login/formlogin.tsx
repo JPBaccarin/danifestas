@@ -1,4 +1,5 @@
 'use client'
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -31,7 +32,10 @@ export function FormLogin() {
   const { toast } = useToast();
   const router = useRouter();
   axios.defaults.withCredentials = true;
-  const isLoggedIn = !!localStorage.getItem("token");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  useEffect(() => {
+    setIsLoggedIn(!!localStorage.getItem("token"));
+  }, []);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
